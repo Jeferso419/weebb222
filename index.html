@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <style>
+        /* Estilos Generales */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 30px 0;
+            color: #333;
+        }
+
+        /* Contenedor de la Galería */
+        .gallery {
+            display: grid;
+            /* Crea 3 columnas del mismo tamaño */
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 15px;
+            padding: 20px;
+            max-width: 900px; /* Centra la galería y limita su ancho */
+            margin: 0 auto;
+        }
+
+        /* Estilo de las Imágenes (Ajuste para que queden cuadradas) */
+        .gallery img {
+            width: 100%;
+            /* Fuerza a que el alto sea igual al ancho */
+            aspect-ratio: 1 / 1; 
+            /* Corta los bordes de la foto para que no se estire */
+            object-fit: cover; 
+            
+            border-radius: 15px;
+            transition: transform 0.3s ease-in-out;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Efecto de Animación */
+        .gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Ajuste para celulares (2 columnas en lugar de 3) */
+        @media (max-width: 600px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My Image Gallery</h1>
+
+    <div class="gallery">
+        <img src="imagenes/482095288_623318613644827_1139698795885283602_n.jpg" alt="Image 1">
+        <img src="imagenes/494106986_661959979780690_867494162346084510_n.jpg" alt="Image 2">
+        <img src="imagenes/657115887_914089044567781_940879130356630845_n.jpg" alt="Image 3">
+        <img src="imagenes/WhatsApp Image 2026-04-09 at 11.13.09.jpeg" alt="Image 4">
+        <img src="imagenes/WhatsApp Image 2026-04-18 at 16.30.31.jpeg" alt="Image 5">
+        <img src="imagenes/WhatsApp Image 2026-04-18 at 16.31.48.jpeg" alt="Image 6">
+    </div>
+
+</body>
+</html>
